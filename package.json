@@ -1,0 +1,14 @@
+{
+  "name": "gerenciador-recursos",
+  "version": "1.0.0",
+  "description": "Painel local: containers Docker por projeto, memória da máquina, processos pesados e limpeza de cache.",
+  "main": "server.js",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:salomaonunes/gerenciador-recursos",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=18" }
+}

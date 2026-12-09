@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Cria (ou atualiza) o atalho "Gerenciador de Recursos" no menu de aplicativos.
+# O mesmo que o botão "Instalar atalho" do painel.
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+node -e 'require(process.argv[1]).install().then((s) => console.log(`Atalho criado: ${s.path}`))' "$DIR/lib/shortcut.js"

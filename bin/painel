@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Sobe o painel (se ainda não estiver rodando) e abre no navegador.
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PORT="${PORT:-4782}"
+URL="http://localhost:${PORT}"
+LOG="${XDG_STATE_HOME:-$HOME/.local/state}/gerenciador-recursos.log"
+mkdir -p "$(dirname "$LOG")"
+
+if ! curl -fs -o /dev/null "$URL/api/system"; then
+  cd "$DIR"
+  PORT="$PORT" nohup "${NODE_BIN:-node}" server.js >>"$LOG" 2>&1 &
+  for _ in $(seq 1 30); do curl -fs -o /dev/null "$URL/api/system" && break; sleep 0.2; done
+fi
+xdg-open "$URL" >/dev/null 2>&1 || echo "Abra $URL"
